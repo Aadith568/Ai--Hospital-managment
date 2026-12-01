@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Patient Vitals – CarePoint{% endblock %}
+{% block content %}
+<h3>Record Vitals</h3>
+<form method="post" class="card card-body border-0 shadow-sm mb-4 row g-2">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-md-3"><select name="patient_id" class="form-select">{% for p in patients %}<option value="{{ p.id }}">{{ p.full_name }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><input name="blood_pressure" class="form-control" placeholder="BP (120/80)"></div>
+  <div class="col-md-2"><input name="pulse_bpm" type="number" class="form-control" placeholder="Pulse"></div>
+  <div class="col-md-2"><input name="temperature_c" type="number" step="0.1" class="form-control" placeholder="Temp °C"></div>
+  <div class="col-md-1"><input name="spo2" type="number" class="form-control" placeholder="SpO2"></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Save</button></div>
+</form>
+<table class="table bg-white shadow-sm">
+  <thead><tr><th>Patient</th><th>BP</th><th>Pulse</th><th>Temp</th><th>SpO2</th></tr></thead>
+  <tbody>{% for v in vitals %}<tr><td>{{ v.patient.full_name }}</td><td>{{ v.blood_pressure }}</td><td>{{ v.pulse_bpm }}</td><td>{{ v.temperature_c }}</td><td>{{ v.spo2 }}%</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Consultations – CarePoint{% endblock %}
+{% block content %}
+<h3>Consultation Notes</h3>
+<form method="post" class="card card-body border-0 shadow-sm mb-4 row g-2">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-md-3"><select name="patient_id" class="form-select">{% for p in patients %}<option value="{{ p.id }}">{{ p.full_name }}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><input name="diagnosis" class="form-control" placeholder="Diagnosis" required></div>
+  <div class="col-md-4"><input name="notes" class="form-control" placeholder="Clinical notes" required></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Save</button></div>
+</form>
+<ul class="list-group shadow-sm">{% for c in consultations %}<li class="list-group-item"><strong>{{ c.patient.full_name }}</strong>: {{ c.diagnosis }} – {{ c.notes }}</li>{% endfor %}</ul>
+{% endblock %}

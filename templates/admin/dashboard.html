@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard – CarePoint HMS{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="mb-0">Admin Dashboard</h2>
+    <small class="text-secondary">Hospital operations overview</small>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('admin.doctors') }}">Doctors</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('admin.patients') }}">Patients</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('admin.departments') }}">Departments</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('admin.wards') }}">Wards</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('admin.users') }}">Users</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('admin.reports') }}">Reports</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('admin.audit_logs') }}">Audit Logs</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('admin.settings') }}">Settings</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card border-0 shadow-sm"><div class="card-body"><div class="text-secondary small">Total Patients</div><div class="fs-3 fw-bold">{{ stats.patients }}</div></div></div></div>
+  <div class="col-md-3"><div class="card border-0 shadow-sm"><div class="card-body"><div class="text-secondary small">Appointments</div><div class="fs-3 fw-bold">{{ stats.appointments_today }}</div></div></div></div>
+  <div class="col-md-3"><div class="card border-0 shadow-sm"><div class="card-body"><div class="text-secondary small">Bed Occupancy</div><div class="fs-3 fw-bold">{{ stats.bed_occupancy_pct }}%</div></div></div></div>
+  <div class="col-md-3"><div class="card border-0 shadow-sm"><div class="card-body"><div class="text-secondary small">Collected Revenue</div><div class="fs-3 fw-bold">{{ stats.monthly_revenue }}</div></div></div></div>
+</div>
+{% endblock %}

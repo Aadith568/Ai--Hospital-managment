@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Doctor Profile – CarePoint{% endblock %}
+{% block content %}
+<h3>Doctor Profile</h3>
+<div class="card card-body border-0 shadow-sm mt-3">
+  {% if doctor %}<p><strong>{{ doctor.full_name }}</strong> – {{ doctor.specialization }} (Fee: {{ doctor.consultation_fee }})</p>{% endif %}
+</div>
+{% endblock %}

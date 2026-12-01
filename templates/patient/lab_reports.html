@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Lab Reports – CarePoint{% endblock %}
+{% block content %}
+<h3>Lab Reports</h3>
+<table class="table bg-white shadow-sm mt-3">
+  <thead><tr><th>Test</th><th>Status</th><th>Result</th><th>Flag</th></tr></thead>
+  <tbody>{% for o in orders %}<tr><td>{{ o.lab_test.name }}</td><td>{{ o.status }}</td><td>{{ o.result.result_value if o.result else 'Pending' }}</td><td>{{ 'Abnormal' if o.result and o.result.is_abnormal else 'Normal' }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

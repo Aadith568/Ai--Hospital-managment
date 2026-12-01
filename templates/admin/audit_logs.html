@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Audit Logs – CarePoint{% endblock %}
+{% block content %}
+<h3 class="mb-3">Audit Logs</h3>
+<table class="table bg-white shadow-sm table-sm">
+  <thead><tr><th>Time</th><th>User ID</th><th>Action</th><th>Entity</th><th>IP</th><th>Details</th></tr></thead>
+  <tbody>{% for l in logs %}<tr><td>{{ l.created_at }}</td><td>{{ l.user_id or '-' }}</td><td>{{ l.action }}</td><td>{{ l.entity }}</td><td>{{ l.ip_address or '-' }}</td><td>{{ l.details or '' }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

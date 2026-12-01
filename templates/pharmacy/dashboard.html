@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Pharmacy Dashboard – CarePoint{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Pharmacy Dashboard</h3>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('pharmacy.medicines') }}">Medicines</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('pharmacy.prescriptions') }}">Prescription Queue</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('pharmacy.alerts') }}">Alerts</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('pharmacy.suppliers') }}">Suppliers</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('pharmacy.purchase_orders') }}">Purchase Orders</a>
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-md-3"><div class="card card-body border-0 shadow-sm"><div class="small text-secondary">Medicines</div><div class="fs-3 fw-bold">{{ total_medicines }}</div></div></div>
+  <div class="col-md-3"><div class="card card-body border-0 shadow-sm"><div class="small text-secondary">Low Stock</div><div class="fs-3 fw-bold text-warning">{{ low_stock }}</div></div></div>
+  <div class="col-md-3"><div class="card card-body border-0 shadow-sm"><div class="small text-secondary">Near Expiry</div><div class="fs-3 fw-bold text-danger">{{ near_expiry }}</div></div></div>
+  <div class="col-md-3"><div class="card card-body border-0 shadow-sm"><div class="small text-secondary">Pending Rx</div><div class="fs-3 fw-bold">{{ pending_rx }}</div></div></div>
+</div>
+{% endblock %}

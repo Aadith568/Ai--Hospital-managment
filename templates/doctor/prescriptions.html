@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Prescriptions – CarePoint{% endblock %}
+{% block content %}
+<h3>Write Prescription</h3>
+<form method="post" class="card card-body border-0 shadow-sm mb-4 row g-2">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-md-3"><select name="patient_id" class="form-select">{% for p in patients %}<option value="{{ p.id }}">{{ p.full_name }}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><select name="medicine_id" class="form-select">{% for m in medicines %}<option value="{{ m.id }}">{{ m.name }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><input name="dosage" class="form-control" value="1-0-1"></div>
+  <div class="col-md-2"><input name="quantity" type="number" class="form-control" value="10"></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Prescribe</button></div>
+</form>
+<ul class="list-group shadow-sm">{% for rx in prescriptions %}<li class="list-group-item">Rx #{{ rx.id }} – {{ rx.patient.full_name }} ({{ rx.status }})</li>{% endfor %}</ul>
+{% endblock %}

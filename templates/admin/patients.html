@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Patients – CarePoint{% endblock %}
+{% block content %}
+<h3 class="mb-3">Patients</h3>
+<form method="get" class="d-flex gap-2 mb-3">
+  <input name="q" value="{{ q }}" class="form-control w-auto" placeholder="Search name or phone">
+  <button class="btn btn-outline-primary">Search</button>
+</form>
+<table class="table bg-white shadow-sm">
+  <thead><tr><th>Code</th><th>Name</th><th>Phone</th><th>Blood Group</th></tr></thead>
+  <tbody>{% for p in patients %}<tr><td>{{ p.patient_code }}</td><td>{{ p.full_name }}</td><td>{{ p.phone }}</td><td>{{ p.blood_group or '-' }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

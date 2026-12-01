@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Departments – CarePoint{% endblock %}
+{% block content %}
+<h3 class="mb-3">Departments</h3>
+<form method="post" class="card card-body border-0 shadow-sm mb-4 row g-2">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-md-4"><input name="name" class="form-control" placeholder="Department Name" required></div>
+  <div class="col-md-6"><input name="description" class="form-control" placeholder="Description"></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Create</button></div>
+</form>
+<ul class="list-group shadow-sm">{% for d in departments %}<li class="list-group-item"><strong>{{ d.name }}</strong> – {{ d.description or '' }}</li>{% endfor %}</ul>
+{% endblock %}

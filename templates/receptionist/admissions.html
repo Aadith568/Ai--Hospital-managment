@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Admissions Desk – CarePoint{% endblock %}
+{% block content %}
+<h3>Patient Admissions</h3>
+<form method="post" class="card card-body border-0 shadow-sm mb-4 row g-2">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-md-5"><select name="patient_id" class="form-select">{% for p in patients %}<option value="{{ p.id }}">{{ p.full_name }}</option>{% endfor %}</select></div>
+  <div class="col-md-5"><select name="bed_id" class="form-select">{% for b in beds %}<option value="{{ b.id }}">{{ b.ward.name }} - {{ b.bed_number }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Admit</button></div>
+</form>
+<table class="table bg-white shadow-sm">
+  <thead><tr><th>Patient</th><th>Bed</th><th>Status</th></tr></thead>
+  <tbody>{% for adm in admissions %}<tr><td>{{ adm.patient.full_name }}</td><td>{{ adm.bed.bed_number }}</td><td>{{ adm.status }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

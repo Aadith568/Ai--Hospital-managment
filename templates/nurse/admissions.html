@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Inpatient Admissions – CarePoint{% endblock %}
+{% block content %}
+<h3>Admissions &amp; Discharge</h3>
+<table class="table bg-white shadow-sm mt-3">
+  <thead><tr><th>Patient</th><th>Bed</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody>{% for adm in admissions %}
+    <tr>
+      <td>{{ adm.patient.full_name }}</td><td>{{ adm.bed.bed_number }}</td><td>{{ adm.status }}</td>
+      <td>{% if adm.status == 'admitted' %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="discharge_id" value="{{ adm.id }}"><button class="btn btn-sm btn-outline-danger">Discharge</button></form>{% endif %}</td>
+    </tr>
+  {% endfor %}</tbody>
+</table>
+{% endblock %}

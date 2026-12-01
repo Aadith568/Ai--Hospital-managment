@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}System Settings – CarePoint{% endblock %}
+{% block content %}
+<h3 class="mb-3">System Settings</h3>
+<form method="post" class="card card-body border-0 shadow-sm col-md-6">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="mb-3"><label class="form-label">Hospital Name</label><input name="hospital_name" class="form-control" value="{{ settings.get('hospital_name', 'CarePoint Hospital') }}"></div>
+  <div class="mb-3"><label class="form-label">Tax Rate (%)</label><input name="tax_rate_pct" class="form-control" value="{{ settings.get('tax_rate_pct', '5.0') }}"></div>
+  <div class="mb-3"><label class="form-label">Default Slot Length (min)</label><input name="slot_length_min" class="form-control" value="{{ settings.get('slot_length_min', '20') }}"></div>
+  <button class="btn btn-primary">Save Settings</button>
+</form>
+{% endblock %}

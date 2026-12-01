@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Doctor Schedule – CarePoint{% endblock %}
+{% block content %}
+<h3>Schedule &amp; Leaves</h3>
+<div class="row g-3 mt-2">
+  <div class="col-md-6">
+    <form method="post" class="card card-body border-0 shadow-sm">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h5>Add Weekly Slot</h5>
+      <select name="day_of_week" class="form-select mb-2"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option></select>
+      <div class="row g-2 mb-2"><div class="col"><input name="start_time" value="09:00" class="form-control"></div><div class="col"><input name="end_time" value="17:00" class="form-control"></div></div>
+      <button class="btn btn-primary">Save Schedule</button>
+    </form>
+  </div>
+  <div class="col-md-6">
+    <form method="post" class="card card-body border-0 shadow-sm">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h5>Add Leave</h5>
+      <input type="date" name="leave_date" class="form-control mb-2" required>
+      <input name="reason" class="form-control mb-2" placeholder="Reason">
+      <button class="btn btn-outline-primary">Request Leave</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

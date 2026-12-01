@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Medical History – CarePoint{% endblock %}
+{% block content %}
+<h3>Medical History</h3>
+<ul class="list-group shadow-sm mt-3">{% for c in consultations %}<li class="list-group-item"><strong>{{ c.created_at.date() }}</strong> – {{ c.diagnosis }}: {{ c.notes }}</li>{% endfor %}</ul>
+{% endblock %}

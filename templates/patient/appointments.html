@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}My Appointments – CarePoint{% endblock %}
+{% block content %}
+<h3>Book &amp; Manage Appointments</h3>
+<form method="post" class="card card-body border-0 shadow-sm mb-4 row g-2">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-md-3"><select name="doctor_id" class="form-select">{% for d in doctors %}<option value="{{ d.id }}">{{ d.full_name }} ({{ d.specialization }})</option>{% endfor %}</select></div>
+  <div class="col-md-2"><input type="date" name="appointment_date" class="form-control" required></div>
+  <div class="col-md-2"><input type="time" name="appointment_time" class="form-control" value="10:00" required></div>
+  <div class="col-md-3"><input name="reason" class="form-control" placeholder="Reason for visit"></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Book</button></div>
+</form>
+<table class="table bg-white shadow-sm">
+  <thead><tr><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody>{% for a in appointments %}
+    <tr>
+      <td>{{ a.doctor.full_name }}</td><td>{{ a.appointment_date }}</td><td>{{ a.appointment_time }}</td><td>{{ a.status }}</td>
+      <td>{% if a.status != 'cancelled' %}<form method="post" action="{{ url_for('patient.cancel_appointment', appt_id=a.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger">Cancel</button></form>{% endif %}</td>
+    </tr>
+  {% endfor %}</tbody>
+</table>
+{% endblock %}

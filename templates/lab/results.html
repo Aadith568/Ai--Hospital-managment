@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Lab Results – CarePoint{% endblock %}
+{% block content %}
+<h3>Enter Lab Results</h3>
+<form method="post" class="card card-body border-0 shadow-sm mb-4 row g-2">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-md-4"><select name="lab_order_id" class="form-select">{% for o in open_orders %}<option value="{{ o.id }}">#{{ o.id }} {{ o.patient.full_name }} - {{ o.lab_test.name }}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><input name="result_value" class="form-control" placeholder="Result Value" required></div>
+  <div class="col-md-3"><input name="notes" class="form-control" placeholder="Notes"></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Publish</button></div>
+</form>
+<table class="table bg-white shadow-sm">
+  <thead><tr><th>Order</th><th>Patient</th><th>Test</th><th>Result</th><th>Abnormal</th></tr></thead>
+  <tbody>{% for r in results %}<tr><td>#{{ r.lab_order_id }}</td><td>{{ r.order.patient.full_name }}</td><td>{{ r.order.lab_test.name }}</td><td>{{ r.result_value }}</td><td>{{ 'Yes' if r.is_abnormal else 'No' }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

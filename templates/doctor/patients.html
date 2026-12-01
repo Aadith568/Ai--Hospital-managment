@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}My Patients – CarePoint{% endblock %}
+{% block content %}
+<h3>My Patients</h3>
+<table class="table bg-white shadow-sm mt-3">
+  <thead><tr><th>Code</th><th>Name</th><th>Phone</th><th>Blood Group</th></tr></thead>
+  <tbody>{% for p in patients %}<tr><td>{{ p.patient_code }}</td><td>{{ p.full_name }}</td><td>{{ p.phone }}</td><td>{{ p.blood_group or '-' }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

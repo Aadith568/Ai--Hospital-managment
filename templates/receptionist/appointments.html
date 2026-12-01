@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Schedule Appointments – CarePoint{% endblock %}
+{% block content %}
+<h3>Receptionist Appointments</h3>
+<form method="post" class="card card-body border-0 shadow-sm mb-4 row g-2">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-md-3"><select name="patient_id" class="form-select">{% for p in patients %}<option value="{{ p.id }}">{{ p.full_name }}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><select name="doctor_id" class="form-select">{% for d in doctors %}<option value="{{ d.id }}">{{ d.full_name }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><input type="date" name="appointment_date" class="form-control" required></div>
+  <div class="col-md-2"><input type="time" name="appointment_time" class="form-control" value="10:00" required></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Schedule</button></div>
+</form>
+<table class="table bg-white shadow-sm">
+  <thead><tr><th>Token</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th></tr></thead>
+  <tbody>{% for a in appointments %}<tr><td>#{{ a.token_number or '-' }}</td><td>{{ a.patient.full_name }}</td><td>{{ a.doctor.full_name }}</td><td>{{ a.appointment_date }}</td><td>{{ a.status }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

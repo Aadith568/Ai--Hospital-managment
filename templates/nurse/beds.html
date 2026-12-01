@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Bed Management – CarePoint{% endblock %}
+{% block content %}
+<h3>Ward &amp; Bed Availability</h3>
+{% for w in wards %}
+<div class="card border-0 shadow-sm mb-3"><div class="card-body">
+  <h5>{{ w.name }}</h5>
+  {% for b in w.beds %}<span class="badge bg-{{ 'success' if b.status == 'available' else 'danger' }} me-1">{{ b.bed_number }}: {{ b.status }}</span>{% endfor %}
+</div></div>
+{% endfor %}
+{% endblock %}

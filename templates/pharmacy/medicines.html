@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Medicines Inventory – CarePoint{% endblock %}
+{% block content %}
+<h3>Medicines Inventory</h3>
+<form method="post" class="card card-body border-0 shadow-sm mb-4 row g-2">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-md-3"><input name="name" class="form-control" placeholder="Medicine Name" required></div>
+  <div class="col-md-2"><input name="batch_number" class="form-control" placeholder="Batch" required></div>
+  <div class="col-md-2"><input name="expiry_date" type="date" class="form-control" required></div>
+  <div class="col-md-2"><input name="stock_qty" type="number" class="form-control" placeholder="Stock"></div>
+  <div class="col-md-1"><input name="unit_price" type="number" step="0.01" class="form-control" placeholder="$"></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Add</button></div>
+</form>
+<table class="table bg-white shadow-sm">
+  <thead><tr><th>Name</th><th>Batch</th><th>Expiry</th><th>Stock</th><th>Price</th></tr></thead>
+  <tbody>{% for m in medicines %}<tr><td>{{ m.name }}</td><td>{{ m.batch_number }}</td><td>{{ m.expiry_date }}</td><td>{{ m.stock_qty }}</td><td>{{ m.unit_price }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

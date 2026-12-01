@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Refunds – CarePoint{% endblock %}
+{% block content %}
+<h3>Refunds</h3>
+<form method="post" class="card card-body border-0 shadow-sm mb-4 row g-2">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-md-4"><select name="invoice_id" class="form-select">{% for inv in invoices %}<option value="{{ inv.id }}">{{ inv.invoice_number }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><input name="amount" type="number" step="0.01" class="form-control" placeholder="Amount" required></div>
+  <div class="col-md-4"><input name="reason" class="form-control" placeholder="Reason" required></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Refund</button></div>
+</form>
+<ul class="list-group shadow-sm">{% for r in refunds %}<li class="list-group-item">{{ r.invoice.invoice_number }} – ${{ r.amount }} ({{ r.reason }})</li>{% endfor %}</ul>
+{% endblock %}

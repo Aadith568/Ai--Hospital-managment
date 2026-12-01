@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}AI Assistant – CarePoint{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Hospital AI Assistant</h3>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('ai.analytics') }}">Analytics</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('ai.appointments') }}">Appointment Insights</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('ai.reports') }}">AI Reports</a>
+  </div>
+</div>
+<div class="alert alert-warning small">AI features are for administrative support only and operate on de-identified aggregate data.</div>
+<form method="post" class="card card-body border-0 shadow-sm mb-4">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label class="form-label">Ask an operational question</label>
+  <div class="input-group">
+    <input name="question" value="{{ question }}" class="form-control" placeholder="e.g., Summarize bed occupancy and low-stock risks" required>
+    <button class="btn btn-primary">Ask AI</button>
+  </div>
+</form>
+{% if answer %}<pre class="bg-white p-3 rounded shadow-sm border">{{ answer }}</pre>{% endif %}
+<h5 class="mt-4">Recent AI Query Logs</h5>
+<ul class="list-group shadow-sm">{% for l in logs %}<li class="list-group-item small"><strong>{{ l.created_at }}:</strong> {{ l.prompt_summary }}</li>{% endfor %}</ul>
+{% endblock %}

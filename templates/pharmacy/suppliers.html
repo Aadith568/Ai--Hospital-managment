@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Suppliers – CarePoint{% endblock %}
+{% block content %}
+<h3>Pharmacy Suppliers</h3>
+<form method="post" class="card card-body border-0 shadow-sm mb-4 row g-2">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-md-4"><input name="name" class="form-control" placeholder="Supplier Name" required></div>
+  <div class="col-md-3"><input name="phone" class="form-control" placeholder="Phone"></div>
+  <div class="col-md-3"><input name="email" class="form-control" placeholder="Email"></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Add</button></div>
+</form>
+<ul class="list-group shadow-sm">{% for s in suppliers %}<li class="list-group-item">{{ s.name }} ({{ s.phone or '-' }})</li>{% endfor %}</ul>
+{% endblock %}

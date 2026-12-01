@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Users & Roles – CarePoint{% endblock %}
+{% block content %}
+<h3 class="mb-3">Users &amp; Roles</h3>
+<table class="table bg-white shadow-sm">
+  <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active</th><th>Action</th></tr></thead>
+  <tbody>{% for u in users %}
+    <tr>
+      <td>{{ u.full_name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td><td>{{ 'Yes' if u.is_active else 'No' }}</td>
+      <td>{% if u.role != 'admin' %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="toggle_user_id" value="{{ u.id }}"><button class="btn btn-sm btn-outline-secondary">Toggle</button></form>{% endif %}</td>
+    </tr>
+  {% endfor %}</tbody>
+</table>
+{% endblock %}

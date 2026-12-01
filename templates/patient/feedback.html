@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Feedback – CarePoint{% endblock %}
+{% block content %}
+<h3>Visit Feedback</h3>
+<form method="post" class="card card-body border-0 shadow-sm col-md-6 mt-3">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="mb-3"><label class="form-label">Doctor</label><select name="doctor_id" class="form-select">{% for d in doctors %}<option value="{{ d.id }}">{{ d.full_name }}</option>{% endfor %}</select></div>
+  <div class="mb-3"><label class="form-label">Rating (1-5)</label><input type="number" name="rating" min="1" max="5" value="5" class="form-control"></div>
+  <div class="mb-3"><label class="form-label">Comments</label><textarea name="comments" class="form-control"></textarea></div>
+  <button class="btn btn-primary">Submit Feedback</button>
+</form>
+{% endblock %}

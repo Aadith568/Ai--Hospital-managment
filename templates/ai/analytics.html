@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}AI Analytics – CarePoint{% endblock %}
+{% block content %}
+<h3>AI Operational Analytics</h3>
+<div class="card card-body border-0 shadow-sm mt-3">
+  <p>Patients: {{ metrics.total_patients }} | Appointments: {{ metrics.total_appointments }} | Beds: {{ metrics.occupied_beds }}/{{ metrics.total_beds }} | Low-stock: {{ metrics.low_stock_medicines }}</p>
+</div>
+{% endblock %}

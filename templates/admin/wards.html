@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Wards & Beds – CarePoint{% endblock %}
+{% block content %}
+<h3 class="mb-3">Wards &amp; Beds</h3>
+<form method="post" class="card card-body border-0 shadow-sm mb-4 row g-2">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-md-3"><input name="name" class="form-control" placeholder="Ward Name" required></div>
+  <div class="col-md-3"><input name="ward_type" class="form-control" value="General"></div>
+  <div class="col-md-2"><input name="daily_rate" type="number" class="form-control" value="1500"></div>
+  <div class="col-md-2"><input name="bed_count" type="number" class="form-control" value="4"></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Add Ward</button></div>
+</form>
+{% for w in wards %}
+<div class="card border-0 shadow-sm mb-3"><div class="card-body">
+  <h5>{{ w.name }} ({{ w.ward_type }})</h5>
+  {% for b in w.beds %}<span class="badge bg-{{ 'success' if b.status == 'available' else 'danger' }} me-1">{{ b.bed_number }}: {{ b.status }}</span>{% endfor %}
+</div></div>
+{% endfor %}
+{% endblock %}

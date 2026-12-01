@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+instance/
+*.db
+CarePoint*.exe
+static/uploads/*
+!static/uploads/.gitkeep
+*.log
+.pytest_cache/
+.coverage

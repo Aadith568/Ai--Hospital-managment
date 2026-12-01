@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Prescription Queue – CarePoint{% endblock %}
+{% block content %}
+<h3>Prescription Dispensing Queue</h3>
+<table class="table bg-white shadow-sm mt-3">
+  <thead><tr><th>Rx #</th><th>Patient</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody>{% for rx in prescriptions %}
+    <tr>
+      <td>#{{ rx.id }}</td><td>{{ rx.patient.full_name }}</td><td>{{ rx.status }}</td>
+      <td>{% if rx.status == 'pending' %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="dispense_rx_id" value="{{ rx.id }}"><button class="btn btn-sm btn-primary">Dispense</button></form>{% endif %}</td>
+    </tr>
+  {% endfor %}</tbody>
+</table>
+{% endblock %}

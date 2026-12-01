@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Staff – CarePoint{% endblock %}
+{% block content %}
+<h3 class="mb-3">Hospital Staff</h3>
+<form method="post" class="card card-body border-0 shadow-sm mb-4 row g-2">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-md-4"><input name="full_name" class="form-control" placeholder="Full Name" required></div>
+  <div class="col-md-4"><input name="role_title" class="form-control" placeholder="Role Title" required></div>
+  <div class="col-md-2"><input name="phone" class="form-control" placeholder="Phone"></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Add Staff</button></div>
+</form>
+<table class="table bg-white shadow-sm">
+  <thead><tr><th>Name</th><th>Role</th><th>Phone</th></tr></thead>
+  <tbody>{% for s in staff_list %}<tr><td>{{ s.full_name }}</td><td>{{ s.role_title }}</td><td>{{ s.phone or '-' }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

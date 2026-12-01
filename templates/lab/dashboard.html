@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Lab Dashboard – CarePoint{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Laboratory Dashboard</h3>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('lab.tests') }}">Test Catalog</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('lab.orders') }}">Orders</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('lab.results') }}">Results</a>
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-md-4"><div class="card card-body border-0 shadow-sm"><div class="small text-secondary">Pending Orders</div><div class="fs-3 fw-bold">{{ pending_orders }}</div></div></div>
+  <div class="col-md-4"><div class="card card-body border-0 shadow-sm"><div class="small text-secondary">Completed Orders</div><div class="fs-3 fw-bold">{{ completed_orders }}</div></div></div>
+  <div class="col-md-4"><div class="card card-body border-0 shadow-sm"><div class="small text-secondary">Tests in Catalog</div><div class="fs-3 fw-bold">{{ tests_count }}</div></div></div>
+</div>
+{% endblock %}

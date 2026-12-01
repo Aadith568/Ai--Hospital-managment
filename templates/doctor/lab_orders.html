@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Lab Orders – CarePoint{% endblock %}
+{% block content %}
+<h3>Order Lab Tests</h3>
+<form method="post" class="card card-body border-0 shadow-sm mb-4 row g-2">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-md-4"><select name="patient_id" class="form-select">{% for p in patients %}<option value="{{ p.id }}">{{ p.full_name }}</option>{% endfor %}</select></div>
+  <div class="col-md-6"><select name="lab_test_id" class="form-select">{% for t in tests %}<option value="{{ t.id }}">{{ t.name }} (${{ t.price }})</option>{% endfor %}</select></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Order</button></div>
+</form>
+<ul class="list-group shadow-sm">{% for o in orders %}<li class="list-group-item">#{{ o.id }} – {{ o.patient.full_name }} – {{ o.lab_test.name }} ({{ o.status }})</li>{% endfor %}</ul>
+{% endblock %}
