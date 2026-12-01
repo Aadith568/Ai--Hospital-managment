@@ -6,6 +6,13 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+def _normalize_db_url(uri: str) -> str:
+    """Ensure mysql:// URLs use the PyMySQL driver instead of MySQLdb."""
+    if uri.startswith("mysql://"):
+        return "mysql+pymysql://" + uri[len("mysql://") :]
+    return uri
+
+
 def _engine_options(uri: str) -> dict:
     """Configure connection pooling and TLS for cloud MySQL/TiDB Cloud."""
     opts: dict = {"pool_pre_ping": True, "pool_recycle": 280}
@@ -71,7 +78,7 @@ class ProductionConfig(BaseConfig):
 
     DEBUG = False
     SESSION_COOKIE_SECURE = True
-    SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL") or _build_mysql_uri()
+    SQLALCHEMY_DATABASE_URI = _normalize_db_url(os.getenv("DATABASE_URL") or _build_mysql_uri())
     SQLALCHEMY_ENGINE_OPTIONS = _engine_options(SQLALCHEMY_DATABASE_URI)
 
 
