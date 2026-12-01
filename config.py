@@ -1,8 +1,17 @@
 import os
+import ssl
 from urllib.parse import quote_plus
 from dotenv import load_dotenv
 
 load_dotenv()
+
+
+def _engine_options(uri: str) -> dict:
+    """Configure connection pooling and TLS for cloud MySQL/TiDB Cloud."""
+    opts: dict = {"pool_pre_ping": True, "pool_recycle": 280}
+    if "tidbcloud.com" in uri or os.getenv("DB_SSL", "0") == "1":
+        opts["connect_args"] = {"ssl": ssl.create_default_context()}
+    return opts
 
 
 def _build_mysql_uri() -> str:
@@ -63,6 +72,7 @@ class ProductionConfig(BaseConfig):
     DEBUG = False
     SESSION_COOKIE_SECURE = True
     SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL") or _build_mysql_uri()
+    SQLALCHEMY_ENGINE_OPTIONS = _engine_options(SQLALCHEMY_DATABASE_URI)
 
 
 CONFIG_MAP = {
