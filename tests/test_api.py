@@ -1,6 +1,23 @@
 import io
 from datetime import date, timedelta
+from sqlalchemy.exc import OperationalError
+
+from extensions import db
 from tests.conftest import create_user
+
+
+def test_api_readiness_requires_database(client, monkeypatch):
+    assert client.get("/api/ready").status_code == 200
+
+    def fail_to_connect():
+        raise OperationalError(None, None, RuntimeError("connection failed"))
+
+    with monkeypatch.context() as patch:
+        patch.setattr(db.engine, "connect", fail_to_connect)
+        response = client.get("/api/ready")
+        assert client.get("/api/health").status_code == 200
+    assert response.status_code == 503
+    assert response.get_json() == {"status": "unavailable"}
 
 
 def test_api_health_auth_lockout_and_overview(client, app):

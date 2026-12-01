@@ -3,6 +3,8 @@ from datetime import date, time, timedelta
 from decimal import Decimal
 from flask import Blueprint, current_app, jsonify, request
 from flask_login import current_user, login_required, login_user, logout_user
+from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
 
 from extensions import db
 from app.ai.service import answer_admin_question, collect_deidentified_metrics
@@ -43,6 +45,16 @@ api_bp = Blueprint("api", __name__, url_prefix="/api")
 @api_bp.route("/health")
 def health():
     return jsonify({"status": "ok", "service": "CarePoint API"})
+
+
+@api_bp.route("/ready")
+def readiness():
+    try:
+        with db.engine.connect() as connection:
+            connection.execute(select(User.id).limit(1))
+    except SQLAlchemyError:
+        return jsonify({"status": "unavailable"}), 503
+    return jsonify({"status": "ok"})
 
 
 @api_bp.route("/auth/me")
