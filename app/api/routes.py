@@ -248,10 +248,11 @@ def api_ai_assistant():
     question = str(data.get("question", "")).strip()
     if not question:
         return jsonify({"error": "Question required"}), 400
-    clean_q, answer = answer_admin_question(question)
+    metrics = collect_deidentified_metrics()
+    clean_q, answer = answer_admin_question(question, metrics=metrics)
     db.session.add(AIQueryLog(user_id=current_user.id, prompt_summary=clean_q[:500], response_summary=answer[:1000]))
     db.session.commit()
-    return jsonify({"question": clean_q, "answer": answer, "metrics": collect_deidentified_metrics().model_dump()})
+    return jsonify({"question": clean_q, "answer": answer, "metrics": metrics.model_dump()})
 
 
 @api_bp.route("/appointments", methods=["GET", "POST"])

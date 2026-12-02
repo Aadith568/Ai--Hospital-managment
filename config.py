@@ -48,9 +48,6 @@ class BaseConfig:
     MAIL_PASSWORD = os.getenv("MAIL_PASSWORD", "")
     MAIL_DEFAULT_SENDER = os.getenv("MAIL_DEFAULT_SENDER", "noreply@carepoint.local")
 
-    AI_PROVIDER_API_KEY = os.getenv("AI_PROVIDER_API_KEY", "")
-    AI_MODEL = os.getenv("AI_MODEL", "")
-
 
 class DevelopmentConfig(BaseConfig):
     """Local development configuration (uses SQLite unless MySQL credentials or DATABASE_URL are set)."""

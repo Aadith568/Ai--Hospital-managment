@@ -350,7 +350,7 @@ export default function DashboardPage() {
           <div>
             <h1 className="text-2xl font-bold">Hospital AI Assistant</h1>
             <p className="mt-1 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-700">
-              Administrative support only. Prompts are de-identified before reaching Gemini.
+              Ask about patient counts, appointments, bed occupancy, medicine stock, or billing. Leave personal details out of your question.
             </p>
             <form
               onSubmit={async (e) => {

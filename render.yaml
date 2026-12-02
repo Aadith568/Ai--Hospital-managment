@@ -17,5 +17,3 @@ services:
         sync: false
       - key: FRONTEND_ORIGIN
         sync: false
-      - key: AI_PROVIDER_API_KEY
-        sync: false
