@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set patient_links = [
+  ('patient.dashboard', 'Overview'),
+  ('patient.appointments', 'Book Appointment'),
+  ('patient.history', 'History'),
+  ('patient.prescriptions', 'Prescriptions'),
+  ('patient.lab_reports', 'Lab Reports'),
+  ('patient.billing', 'Billing'),
+  ('patient.feedback', 'Feedback'),
+  ('patient.profile', 'Profile')
+] %}
+<div class="patient-layout">
+  <aside class="patient-sidebar">
+    <p class="patient-menu-title d-none d-md-block">Patient portal</p>
+    <button class="btn btn-outline-secondary d-md-none w-100 text-start" type="button"
+            data-bs-toggle="collapse" data-bs-target="#patient-menu"
+            aria-expanded="false" aria-controls="patient-menu">Patient menu</button>
+    <nav id="patient-menu" class="collapse d-md-block patient-menu" aria-label="Patient portal">
+      {% for endpoint, label in patient_links %}
+        <a class="patient-menu-link" href="{{ url_for(endpoint) }}"
+           {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </aside>
+  <div class="patient-content">
+    {% block patient_content %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

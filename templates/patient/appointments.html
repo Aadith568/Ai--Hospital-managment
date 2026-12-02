@@ -1,6 +1,6 @@
-{% extends "base.html" %}
+{% extends "patient/layout.html" %}
 {% block title %}My Appointments – CarePoint{% endblock %}
-{% block content %}
+{% block patient_content %}
 <h3>Book &amp; Manage Appointments</h3>
 <form method="post" class="card card-body border-0 shadow-sm mb-4 row g-2">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

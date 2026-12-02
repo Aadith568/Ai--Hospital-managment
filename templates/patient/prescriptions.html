@@ -1,6 +1,6 @@
-{% extends "base.html" %}
+{% extends "patient/layout.html" %}
 {% block title %}My Prescriptions – CarePoint{% endblock %}
-{% block content %}
+{% block patient_content %}
 <h3>Prescriptions</h3>
 <ul class="list-group shadow-sm mt-3">{% for rx in prescriptions %}<li class="list-group-item">Rx #{{ rx.id }} – {{ rx.doctor.full_name }} ({{ rx.status }})</li>{% endfor %}</ul>
 {% endblock %}

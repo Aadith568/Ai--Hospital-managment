@@ -156,3 +156,51 @@ body { min-height: 100vh; }
 @media (max-width: 399.98px) {
   .care-hero-actions > .btn { width: 100%; }
 }
+
+.patient-layout {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.patient-content { min-width: 0; }
+
+.patient-sidebar {
+  padding: .75rem;
+  background: #fff;
+  border: 1px solid var(--care-line);
+  border-radius: 1rem;
+}
+
+.patient-menu-title {
+  margin: .25rem .75rem .5rem;
+  font-weight: 700;
+}
+
+.patient-menu-link {
+  display: block;
+  padding: .65rem .75rem;
+  min-height: 44px;
+  border-radius: .5rem;
+  color: var(--care-ink);
+  text-decoration: none;
+}
+
+.patient-menu-link:hover,
+.patient-menu-link[aria-current="page"] {
+  background: #e6f2f1;
+  color: #065f54;
+}
+
+.patient-menu-link[aria-current="page"] { font-weight: 700; }
+
+@media (min-width: 768px) {
+  .patient-layout {
+    grid-template-columns: minmax(10rem, 12rem) minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 2rem);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .patient-menu { margin-top: .5rem; }
+}
