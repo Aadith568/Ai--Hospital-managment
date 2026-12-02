@@ -10,8 +10,10 @@
   <div class="col-md-2"><input name="reference_range" class="form-control" placeholder="Ref Range"></div>
   <div class="col-md-2"><button class="btn btn-primary w-100">Add Test</button></div>
 </form>
+<div class="table-responsive care-table" tabindex="0" role="region" aria-label="Scrollable data table">
 <table class="table bg-white shadow-sm">
   <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Reference Range</th></tr></thead>
   <tbody>{% for t in tests %}<tr><td>{{ t.name }}</td><td>{{ t.category }}</td><td>{{ t.price }}</td><td>{{ t.reference_range or '-' }}</td></tr>{% endfor %}</tbody>
 </table>
+</div>
 {% endblock %}

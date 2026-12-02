@@ -2,26 +2,20 @@
 {% block title %}CarePoint – AI-Powered Hospital Management{% endblock %}
 
 {% block content %}
-<div class="p-5 mb-4 bg-white rounded-3 shadow-sm border">
-  <div class="container-fluid py-3">
-    <span class="badge bg-primary-subtle text-primary mb-2">Flask + MySQL 8 + HTMX</span>
-    <h1 class="display-5 fw-bold">CarePoint Hospital Management System</h1>
-    <p class="col-md-9 fs-5 text-secondary">
-      Unified platform for patient registration, appointments, clinical records, wards &amp; beds,
-      laboratory diagnostics, billing, pharmacy inventory, and AI-assisted administrative analytics.
-    </p>
-    <div class="d-flex gap-2 mt-3">
-      <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg">Sign In</a>
-      <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-secondary btn-lg">Admin Dashboard</a>
-    </div>
+<section class="care-hero" aria-labelledby="care-heading">
+  <h1 id="care-heading">CarePoint Hospital Management</h1>
+  <p>Manage appointments, patient records, and day-to-day hospital operations in one place.</p>
+  <div class="care-hero-actions">
+    <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg">Sign in</a>
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-light btn-lg">Admin dashboard</a>
   </div>
-</div>
+</section>
 
-<div class="row g-3">
+<div class="row g-3 g-lg-4 care-features">
   <div class="col-md-4">
     <div class="card h-100 shadow-sm border-0">
       <div class="card-body">
-        <h5 class="card-title">Clinical &amp; Ward Operations</h5>
+        <h2 class="card-title h5">Clinical &amp; Ward Operations</h2>
         <p class="card-text text-secondary">Appointments, consultations, vitals, admissions, and live bed availability behind role-based access control.</p>
       </div>
     </div>
@@ -29,15 +23,15 @@
   <div class="col-md-4">
     <div class="card h-100 shadow-sm border-0">
       <div class="card-body">
-        <h5 class="card-title">Lab, Pharmacy &amp; Billing</h5>
-        <p class="card-text text-secondary">Order tracking, batch/expiry stock alerts, invoices, insurance claims, and PDF exports.</p>
+        <h2 class="card-title h5">Lab, Pharmacy &amp; Billing</h2>
+        <p class="card-text text-secondary">Track lab orders, medicine stock and expiry dates, invoices, and insurance claims.</p>
       </div>
     </div>
   </div>
   <div class="col-md-4">
     <div class="card h-100 shadow-sm border-0">
       <div class="card-body">
-        <h5 class="card-title">AI Administrative Support</h5>
+        <h2 class="card-title h5">AI Administrative Support</h2>
         <p class="card-text text-secondary">De-identified operational insights and appointment trend reports reviewed by humans before action.</p>
       </div>
     </div>

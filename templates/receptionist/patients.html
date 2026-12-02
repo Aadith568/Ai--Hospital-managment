@@ -8,8 +8,10 @@
   <div class="col-md-5"><input name="phone" class="form-control" placeholder="Phone" required></div>
   <div class="col-md-2"><button class="btn btn-primary w-100">Register</button></div>
 </form>
+<div class="table-responsive care-table" tabindex="0" role="region" aria-label="Scrollable data table">
 <table class="table bg-white shadow-sm">
   <thead><tr><th>Code</th><th>Name</th><th>Phone</th></tr></thead>
   <tbody>{% for p in patients %}<tr><td>{{ p.patient_code }}</td><td>{{ p.full_name }}</td><td>{{ p.phone }}</td></tr>{% endfor %}</tbody>
 </table>
+</div>
 {% endblock %}

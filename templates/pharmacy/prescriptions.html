@@ -2,6 +2,7 @@
 {% block title %}Prescription Queue – CarePoint{% endblock %}
 {% block content %}
 <h3>Prescription Dispensing Queue</h3>
+<div class="table-responsive care-table" tabindex="0" role="region" aria-label="Scrollable data table">
 <table class="table bg-white shadow-sm mt-3">
   <thead><tr><th>Rx #</th><th>Patient</th><th>Status</th><th>Action</th></tr></thead>
   <tbody>{% for rx in prescriptions %}
@@ -11,4 +12,5 @@
     </tr>
   {% endfor %}</tbody>
 </table>
+</div>
 {% endblock %}

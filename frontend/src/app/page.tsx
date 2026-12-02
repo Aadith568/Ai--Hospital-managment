@@ -37,7 +37,7 @@ export default function HomePage() {
       <main className="mx-auto max-w-6xl px-6 py-16">
         <div className="rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-700 p-10 text-white shadow-xl">
           <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
-            Next.js + TypeScript + Flask API
+            Hospital management
           </span>
           <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
             CarePoint AI-Powered Hospital Management System

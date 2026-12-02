@@ -2,6 +2,7 @@
 {% block title %}Users & Roles – CarePoint{% endblock %}
 {% block content %}
 <h3 class="mb-3">Users &amp; Roles</h3>
+<div class="table-responsive care-table" tabindex="0" role="region" aria-label="Scrollable data table">
 <table class="table bg-white shadow-sm">
   <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active</th><th>Action</th></tr></thead>
   <tbody>{% for u in users %}
@@ -11,4 +12,5 @@
     </tr>
   {% endfor %}</tbody>
 </table>
+</div>
 {% endblock %}

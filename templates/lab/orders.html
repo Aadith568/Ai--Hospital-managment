@@ -2,6 +2,7 @@
 {% block title %}Lab Orders – CarePoint{% endblock %}
 {% block content %}
 <h3>Lab Sample Orders</h3>
+<div class="table-responsive care-table" tabindex="0" role="region" aria-label="Scrollable data table">
 <table class="table bg-white shadow-sm mt-3">
   <thead><tr><th>ID</th><th>Patient</th><th>Test</th><th>Status</th><th>Update</th></tr></thead>
   <tbody>{% for o in orders %}
@@ -18,4 +19,5 @@
     </tr>
   {% endfor %}</tbody>
 </table>
+</div>
 {% endblock %}

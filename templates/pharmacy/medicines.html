@@ -11,8 +11,10 @@
   <div class="col-md-1"><input name="unit_price" type="number" step="0.01" class="form-control" placeholder="$"></div>
   <div class="col-md-2"><button class="btn btn-primary w-100">Add</button></div>
 </form>
+<div class="table-responsive care-table" tabindex="0" role="region" aria-label="Scrollable data table">
 <table class="table bg-white shadow-sm">
   <thead><tr><th>Name</th><th>Batch</th><th>Expiry</th><th>Stock</th><th>Price</th></tr></thead>
   <tbody>{% for m in medicines %}<tr><td>{{ m.name }}</td><td>{{ m.batch_number }}</td><td>{{ m.expiry_date }}</td><td>{{ m.stock_qty }}</td><td>{{ m.unit_price }}</td></tr>{% endfor %}</tbody>
 </table>
+</div>
 {% endblock %}

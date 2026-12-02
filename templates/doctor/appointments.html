@@ -2,8 +2,10 @@
 {% block title %}Doctor Appointments – CarePoint{% endblock %}
 {% block content %}
 <h3>Assigned Appointments</h3>
+<div class="table-responsive care-table" tabindex="0" role="region" aria-label="Scrollable data table">
 <table class="table bg-white shadow-sm mt-3">
   <thead><tr><th>Patient</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
   <tbody>{% for a in appointments %}<tr><td>{{ a.patient.full_name }}</td><td>{{ a.appointment_date }}</td><td>{{ a.appointment_time }}</td><td>{{ a.status }}</td></tr>{% endfor %}</tbody>
 </table>
+</div>
 {% endblock %}

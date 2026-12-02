@@ -19,8 +19,10 @@
   {% if qr_uri %}<img src="{{ qr_uri }}" alt="Patient QR" width="76" height="76">{% endif %}
 </div>
 {% endif %}
+<div class="table-responsive care-table" tabindex="0" role="region" aria-label="Scrollable data table">
 <table class="table bg-white shadow-sm">
   <thead><tr><th>Doctor</th><th>Date</th><th>Time</th><th>Token</th><th>Status</th></tr></thead>
   <tbody>{% for a in appointments %}<tr><td>{{ a.doctor.full_name }}</td><td>{{ a.appointment_date }}</td><td>{{ a.appointment_time }}</td><td>{{ a.token_number or '-' }}</td><td>{{ a.status }}</td></tr>{% endfor %}</tbody>
 </table>
+</div>
 {% endblock %}

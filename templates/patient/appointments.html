@@ -10,6 +10,7 @@
   <div class="col-md-3"><input name="reason" class="form-control" placeholder="Reason for visit"></div>
   <div class="col-md-2"><button class="btn btn-primary w-100">Book</button></div>
 </form>
+<div class="table-responsive care-table" tabindex="0" role="region" aria-label="Scrollable data table">
 <table class="table bg-white shadow-sm">
   <thead><tr><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
   <tbody>{% for a in appointments %}
@@ -19,4 +20,5 @@
     </tr>
   {% endfor %}</tbody>
 </table>
+</div>
 {% endblock %}

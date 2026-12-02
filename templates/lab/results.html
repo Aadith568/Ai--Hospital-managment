@@ -9,8 +9,10 @@
   <div class="col-md-3"><input name="notes" class="form-control" placeholder="Notes"></div>
   <div class="col-md-2"><button class="btn btn-primary w-100">Publish</button></div>
 </form>
+<div class="table-responsive care-table" tabindex="0" role="region" aria-label="Scrollable data table">
 <table class="table bg-white shadow-sm">
   <thead><tr><th>Order</th><th>Patient</th><th>Test</th><th>Result</th><th>Abnormal</th></tr></thead>
   <tbody>{% for r in results %}<tr><td>#{{ r.lab_order_id }}</td><td>{{ r.order.patient.full_name }}</td><td>{{ r.order.lab_test.name }}</td><td>{{ r.result_value }}</td><td>{{ 'Yes' if r.is_abnormal else 'No' }}</td></tr>{% endfor %}</tbody>
 </table>
+</div>
 {% endblock %}

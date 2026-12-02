@@ -10,11 +10,15 @@
   <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
   {% block head %}{% endblock %}
 </head>
-<body class="bg-light">
-  <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+<body>
+  <nav class="navbar navbar-expand-md care-navbar" data-bs-theme="dark" aria-label="Main navigation">
     <div class="container">
-      <a class="navbar-brand fw-semibold" href="{{ url_for('main.index') }}">CarePoint HMS</a>
-      <div class="d-flex align-items-center gap-2">
+      <a class="navbar-brand fw-semibold" href="{{ url_for('main.index') }}"><span class="care-mark" aria-hidden="true"></span>CarePoint</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#care-navigation" aria-controls="care-navigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="care-navigation">
+        <div class="care-nav-actions">
         {% if current_user.is_authenticated %}
           <span class="badge bg-light text-primary text-uppercase">{{ current_user.role }}</span>
           {% if current_user.role == 'admin' %}
@@ -36,16 +40,17 @@
             <a class="btn btn-outline-light btn-sm" href="{{ url_for('pharmacy.dashboard') }}">Dashboard</a>
           {% endif %}
           <a class="btn btn-outline-light btn-sm" href="{{ url_for('auth.change_password') }}">Password</a>
-          <a class="btn btn-light btn-sm text-primary fw-semibold" href="{{ url_for('auth.logout') }}">Logout</a>
+          <a class="btn btn-light btn-sm fw-semibold" href="{{ url_for('auth.logout') }}">Logout</a>
         {% else %}
           <a class="btn btn-outline-light btn-sm" href="{{ url_for('auth.register') }}">Register</a>
-          <a class="btn btn-light btn-sm text-primary fw-semibold" href="{{ url_for('auth.login') }}">Login</a>
+          <a class="btn btn-light btn-sm fw-semibold" href="{{ url_for('auth.login') }}">Sign in</a>
         {% endif %}
+        </div>
       </div>
     </div>
   </nav>
 
-  <main class="container py-4">
+  <main class="container care-main">
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         {% for category, message in messages %}
