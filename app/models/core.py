@@ -1,4 +1,7 @@
 from datetime import datetime, timezone
+from hmac import digest
+
+from flask import current_app
 from flask_login import UserMixin
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -29,6 +32,14 @@ class User(UserMixin, db.Model):
 
     def check_password(self, raw_password: str) -> bool:
         return check_password_hash(self.password_hash, raw_password)
+
+    def get_id(self) -> str:
+        """Bind login cookies to this account's current password hash."""
+        key = current_app.secret_key
+        if isinstance(key, str):
+            key = key.encode()
+        fingerprint = digest(key, self.password_hash.encode(), "sha256").hex()
+        return f"{self.id}:{fingerprint}"
 
 
 class PasswordReset(db.Model):

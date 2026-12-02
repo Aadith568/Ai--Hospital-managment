@@ -97,7 +97,7 @@ def api_login():
 
     user.failed_login_count = 0
     user.locked_until = None
-    login_user(user)
+    login_user(user, remember=data.get("remember") is True)
     log_audit("api_login", "user", user.id)
     db.session.commit()
     return jsonify(

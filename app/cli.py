@@ -22,6 +22,12 @@ from app.models import (
 def register_cli_commands(app: Flask) -> None:
     """Register Flask CLI commands for admin/demo seeding."""
 
+    @app.cli.command("init-db")
+    def init_db() -> None:
+        """Create missing tables without seeding accounts."""
+        db.create_all()
+        click.echo("Database tables initialized.")
+
     @app.cli.command("seed-admin")
     @click.option("--email", default="admin@carepoint.local", show_default=True)
     @click.option("--password", default="Admin@123", show_default=True)

@@ -552,6 +552,23 @@ gunicorn -w 4 "app:create_app()"
 
 Run behind Nginx with HTTPS, `FLASK_ENV=production`, and a strong `SECRET_KEY`.
 
+For a hosted deployment, set `DATABASE_URL` to a persistent MySQL-compatible
+database and keep `SECRET_KEY` stable across deploys. For TiDB Cloud, use its
+MySQL connection details and enable TLS with `DB_SSL=1`. Initialize an empty
+database with `flask --app wsgi:app init-db` using the deployment environment.
+This creates tables without adding demo users.
+
+For the Render Docker service, saving a TiDB connection as
+`CAREPOINT_TIDB_URL` stages it until a deploy of this code. The container then
+uses that connection in preference to `DATABASE_URL` and initializes missing
+tables before serving requests. The startup step creates schema only.
+
+Before switching an existing site, back up and migrate any accounts and records
+that still exist in its old database. Verify the database with `/api/ready`, then
+sign in with a test account, redeploy, and check that the same browser can still
+open the dashboard. Cookies issued before the account-bound session update require
+one fresh sign-in.
+
 ---
 
 ## 14. Testing

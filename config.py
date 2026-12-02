@@ -1,5 +1,6 @@
 import os
 import ssl
+from datetime import timedelta
 from urllib.parse import quote_plus
 from dotenv import load_dotenv
 
@@ -40,6 +41,9 @@ class BaseConfig:
 
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
+    REMEMBER_COOKIE_HTTPONLY = True
+    REMEMBER_COOKIE_SAMESITE = "Lax"
+    REMEMBER_COOKIE_DURATION = timedelta(days=30)
 
     MAIL_SERVER = os.getenv("MAIL_SERVER", "localhost")
     MAIL_PORT = int(os.getenv("MAIL_PORT", "587"))
@@ -75,7 +79,10 @@ class ProductionConfig(BaseConfig):
 
     DEBUG = False
     SESSION_COOKIE_SECURE = True
-    SQLALCHEMY_DATABASE_URI = _normalize_db_url(os.getenv("DATABASE_URL") or _build_mysql_uri())
+    REMEMBER_COOKIE_SECURE = True
+    SQLALCHEMY_DATABASE_URI = _normalize_db_url(
+        os.getenv("CAREPOINT_TIDB_URL") or os.getenv("DATABASE_URL") or _build_mysql_uri()
+    )
     SQLALCHEMY_ENGINE_OPTIONS = _engine_options(SQLALCHEMY_DATABASE_URI)
 
 
